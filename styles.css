@@ -1,0 +1,791 @@
+/* OpenSesame Brand Colors */
+:root {
+    --opensesame-primary: #E97451;  /* Coral/Orange - Primary */
+    --opensesame-dark: #1A1A1A;     /* Dark text */
+    --opensesame-white: #FFFFFF;
+    --opensesame-light: #FFF5F2;    /* Light peachy background */
+    --opensesame-accent: #FF8C61;   /* Lighter orange for accents */
+    --opensesame-cream: #FFF8F5;    /* Cream background */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    overflow: hidden;
+    background: linear-gradient(180deg, var(--opensesame-light) 0%, var(--opensesame-white) 100%);
+    height: 100vh;
+}
+
+/* Classroom Scene */
+.classroom {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    background: linear-gradient(180deg, #e8dcc8 0%, #f5f0e8 40%, #fdf8f0 100%);
+    overflow: hidden;
+}
+
+/* Whiteboard */
+.whiteboard {
+    position: absolute;
+    top: 15%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 50%;
+    height: 18%;
+    background: var(--opensesame-white);
+    border: 8px solid var(--opensesame-dark);
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    z-index: 1;
+}
+
+.board-text {
+    font-size: 3rem;
+    font-weight: bold;
+    color: var(--opensesame-primary);
+    text-align: center;
+    letter-spacing: 2px;
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    color: var(--opensesame-dark);
+    font-weight: normal;
+    letter-spacing: 1px;
+}
+
+/* Clock */
+.clock {
+    position: absolute;
+    top: 6%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 100px;
+    background: white;
+    border-radius: 50%;
+    border: 6px solid var(--opensesame-dark);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    z-index: 2;
+}
+
+.clock-face {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.clock-hand {
+    position: absolute;
+    background: var(--opensesame-dark);
+    transform-origin: bottom center;
+    left: 50%;
+    bottom: 50%;
+    border-radius: 2px;
+}
+
+.clock-hand.hour {
+    width: 4px;
+    height: 25px;
+    margin-left: -2px;
+    transform: rotate(45deg);
+}
+
+.clock-hand.minute {
+    width: 3px;
+    height: 35px;
+    margin-left: -1.5px;
+    transform: rotate(120deg);
+}
+
+.clock-center {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: var(--opensesame-primary);
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+/* Classroom Desks */
+.classroom-desk {
+    position: absolute;
+    width: 120px;
+    height: 80px;
+    background: linear-gradient(180deg, #8B4513 0%, #654321 100%);
+    border-radius: 8px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    border: 3px solid #5a3610;
+    z-index: 1;
+}
+
+.desk-left {
+    left: 8%;
+    bottom: 35%;
+}
+
+.desk-right {
+    right: 8%;
+    bottom: 35%;
+}
+
+/* Floor */
+.floor {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 15%;
+    background: linear-gradient(180deg, #b8956a 0%, #8b7355 100%);
+    border-top: 4px solid #6b5a47;
+    z-index: 1;
+}
+
+/* Floor tiles pattern */
+.floor::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 50px,
+        rgba(0, 0, 0, 0.05) 50px,
+        rgba(0, 0, 0, 0.05) 51px
+    );
+}
+
+/* Bookshelf */
+.bookshelf {
+    position: absolute;
+    right: 8%;
+    bottom: 20%;
+    width: 150px;
+    height: 200px;
+    background: #8B4513;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    display: flex;
+    flex-direction: row;
+    align-items: flex-end;
+    gap: 5px;
+    padding: 10px;
+}
+
+.book {
+    width: 30px;
+    height: 120px;
+    border-radius: 2px;
+    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.book-1 { background: #e97451; height: 140px; }
+.book-2 { background: #4a90e2; height: 110px; }
+.book-3 { background: #50c878; height: 130px; }
+.book-4 { background: #f4a460; height: 100px; }
+
+/* Clock */
+.clock {
+    position: absolute;
+    top: 2%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 80px;
+    background: white;
+    border-radius: 50%;
+    border: 5px solid var(--opensesame-dark);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.clock-face {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.clock-hand {
+    position: absolute;
+    background: var(--opensesame-dark);
+    transform-origin: bottom center;
+    left: 50%;
+    bottom: 50%;
+}
+
+.clock-hand.hour {
+    width: 3px;
+    height: 20px;
+    margin-left: -1.5px;
+    transform: rotate(45deg);
+}
+
+.clock-hand.minute {
+    width: 2px;
+    height: 28px;
+    margin-left: -1px;
+    transform: rotate(120deg);
+}
+
+/* Desk */
+.desk {
+    position: absolute;
+    bottom: 10%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 500px;
+    height: 25px;
+    background: linear-gradient(180deg, #8B4513 0%, #654321 100%);
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    z-index: 3;
+}
+
+.desk::before {
+    content: '';
+    position: absolute;
+    top: -180px;
+    left: 0;
+    width: 100%;
+    height: 180px;
+    background: linear-gradient(180deg, transparent 0%, rgba(139, 69, 19, 0.15) 100%);
+    border-radius: 15px 15px 0 0;
+}
+
+/* 3D Person Container */
+.person-3d-container {
+    position: absolute;
+    bottom: 8%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 400px;
+    height: 450px;
+    z-index: 4;
+}
+
+.thinking-person-image {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    z-index: 1;
+}
+
+#studentCanvas {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* Thought Bubbles Wrapper */
+.thought-bubbles-wrapper {
+    position: absolute;
+    top: 30%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 1100px;
+    height: 400px;
+    z-index: 10;
+}
+
+/* Connector bubbles from head */
+.connector-bubble {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 50%;
+    box-shadow: 0 4px 15px rgba(233, 116, 81, 0.2);
+    animation: floatConnector 3s ease-in-out infinite;
+}
+
+/* Connectors to cloud 1 (left) */
+.c1-1 {
+    width: 12px;
+    height: 12px;
+    bottom: 48%;
+    left: 40%;
+    animation-delay: 0s;
+}
+
+.c1-2 {
+    width: 20px;
+    height: 20px;
+    bottom: 52%;
+    left: 35%;
+    animation-delay: 0.15s;
+}
+
+.c1-3 {
+    width: 28px;
+    height: 28px;
+    bottom: 58%;
+    left: 28%;
+    animation-delay: 0.3s;
+}
+
+/* Connectors to cloud 2 (middle) */
+.c2-1 {
+    width: 15px;
+    height: 15px;
+    bottom: 50%;
+    left: 48%;
+    animation-delay: 0s;
+}
+
+.c2-2 {
+    width: 25px;
+    height: 25px;
+    bottom: 55%;
+    left: 46%;
+    animation-delay: 0.2s;
+}
+
+.c2-3 {
+    width: 35px;
+    height: 35px;
+    bottom: 60%;
+    left: 44%;
+    animation-delay: 0.4s;
+}
+
+/* Connectors to cloud 3 (right) */
+.c3-1 {
+    width: 12px;
+    height: 12px;
+    bottom: 48%;
+    right: 38%;
+    animation-delay: 0s;
+}
+
+.c3-2 {
+    width: 20px;
+    height: 20px;
+    bottom: 52%;
+    right: 33%;
+    animation-delay: 0.15s;
+}
+
+.c3-3 {
+    width: 28px;
+    height: 28px;
+    bottom: 58%;
+    right: 26%;
+    animation-delay: 0.3s;
+}
+
+/* Three.js Cloud Container */
+.cloud-container {
+    position: absolute;
+    width: 450px;
+    height: 280px;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    background: transparent !important;
+}
+
+.cloud-container canvas {
+    width: 100%;
+    height: 100%;
+    background: transparent !important;
+    pointer-events: none;
+}
+
+/* Individual cloud positioning */
+.cloud-1 {
+    top: 5%;
+    left: 5%;
+    animation: float1 4s ease-in-out infinite;
+}
+
+.cloud-2 {
+    top: 0%;
+    left: 50%;
+    transform: translateX(-50%);
+    animation: float2 5s ease-in-out infinite;
+}
+
+.cloud-3 {
+    top: 5%;
+    right: 5%;
+    animation: float3 4.5s ease-in-out infinite;
+}
+
+/* Cloud content */
+.cloud-content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+    text-align: center;
+    padding: 20px;
+    color: var(--opensesame-dark);
+    pointer-events: none;
+}
+
+.bubble-number {
+    width: 55px;
+    height: 55px;
+    background: var(--opensesame-primary);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    font-weight: bold;
+    margin: 0 auto 12px;
+    box-shadow: 0 4px 12px rgba(233, 116, 81, 0.25);
+}
+
+.cloud-content h3 {
+    font-size: 1.4rem;
+    margin-bottom: 6px;
+    color: var(--opensesame-dark);
+    font-weight: 700;
+}
+
+.cloud-content p {
+    font-size: 0.95rem;
+    color: var(--opensesame-primary);
+    font-weight: 500;
+}
+
+/* Hover effects */
+.cloud-container:hover {
+    transform: translateY(-10px) scale(1.05);
+}
+
+.cloud-2:hover {
+    transform: translateX(-50%) translateY(-10px) scale(1.05);
+}
+
+.cloud-container:active {
+    transform: translateY(-5px) scale(1.02);
+}
+
+.cloud-2:active {
+    transform: translateX(-50%) translateY(-5px) scale(1.02);
+}
+
+/* Floating Animations */
+@keyframes floatConnector {
+    0%, 100% {
+        transform: translateY(0px);
+        opacity: 0.8;
+    }
+    50% {
+        transform: translateY(-10px);
+        opacity: 1;
+    }
+}
+
+@keyframes float1 {
+    0%, 100% {
+        transform: translateY(0px);
+        opacity: 1;
+    }
+    50% {
+        transform: translateY(-15px);
+        opacity: 1;
+    }
+}
+
+@keyframes float2 {
+    0%, 100% {
+        transform: translateX(-50%) translateY(0px);
+        opacity: 1;
+    }
+    50% {
+        transform: translateX(-50%) translateY(-20px);
+        opacity: 1;
+    }
+}
+
+@keyframes float3 {
+    0%, 100% {
+        transform: translateY(0px);
+        opacity: 1;
+    }
+    50% {
+        transform: translateY(-12px);
+        opacity: 1;
+    }
+}
+
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(26, 26, 26, 0.95);
+    overflow-y: auto;
+    animation: fadeIn 0.3s ease;
+}
+
+.modal.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.modal-content {
+    background: linear-gradient(135deg, var(--opensesame-white) 0%, var(--opensesame-light) 100%);
+    margin: 3% auto;
+    padding: 40px;
+    width: 90%;
+    max-width: 1000px;
+    border-radius: 20px;
+    position: relative;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    animation: slideDown 0.4s ease;
+}
+
+@keyframes slideDown {
+    from {
+        transform: translateY(-50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.close-btn {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    font-size: 3rem;
+    font-weight: bold;
+    color: var(--opensesame-primary);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    z-index: 10;
+}
+
+.close-btn:hover {
+    color: var(--opensesame-dark);
+    transform: rotate(90deg);
+}
+
+/* Answer Cards */
+.answers-container {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    margin-top: 20px;
+}
+
+.answer-card {
+    background: var(--opensesame-white);
+    border-left: 6px solid var(--opensesame-primary);
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 5px 20px rgba(1, 126, 114, 0.1);
+    transition: all 0.3s ease;
+}
+
+.answer-card:hover {
+    transform: translateX(10px);
+    box-shadow: 0 8px 30px rgba(1, 126, 114, 0.2);
+    border-left-color: var(--opensesame-accent);
+}
+
+.question-number {
+    display: inline-block;
+    background: var(--opensesame-primary);
+    color: var(--opensesame-white);
+    padding: 8px 20px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 0.9rem;
+    margin-bottom: 15px;
+}
+
+.answer-card h3 {
+    color: var(--opensesame-dark);
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    line-height: 1.4;
+}
+
+.answer {
+    color: #333;
+    line-height: 1.8;
+    font-size: 1rem;
+}
+
+.answer p {
+    margin-bottom: 15px;
+}
+
+.answer strong {
+    color: var(--opensesame-primary);
+    font-weight: 600;
+}
+
+.answer ul {
+    margin-left: 25px;
+    margin-bottom: 15px;
+}
+
+.answer li {
+    margin-bottom: 8px;
+}
+
+/* Footer Note */
+.footer-note {
+    background: linear-gradient(135deg, var(--opensesame-primary) 0%, var(--opensesame-accent) 100%);
+    color: var(--opensesame-white);
+    padding: 25px;
+    border-radius: 12px;
+    text-align: center;
+    margin-top: 30px;
+    font-size: 1.1rem;
+    box-shadow: 0 5px 20px rgba(1, 126, 114, 0.3);
+}
+
+/* Signature */
+.signature {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.signature a {
+    display: block;
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 3px solid var(--opensesame-primary);
+    cursor: pointer;
+}
+
+.signature-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.signature-text {
+    font-size: 0.85rem;
+    color: var(--opensesame-dark);
+    font-weight: 600;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 6px 14px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    line-height: 1.4;
+}
+
+.signature-subtext {
+    font-size: 0.7rem;
+    font-weight: 400;
+    color: var(--opensesame-primary);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .whiteboard {
+        width: 90%;
+        height: 20%;
+    }
+
+    .board-text {
+        font-size: 2rem;
+    }
+
+    .subtitle {
+        font-size: 0.9rem;
+    }
+
+    .thought-bubbles-wrapper {
+        width: 100%;
+        height: 400px;
+        top: 35%;
+    }
+
+    .cloud-bubble {
+        width: 200px;
+        height: 140px;
+    }
+
+    .bubble-1, .bubble-2, .bubble-3 {
+        position: relative;
+        display: block;
+        margin: 20px auto;
+        left: auto !important;
+        right: auto !important;
+        top: auto !important;
+        transform: none !important;
+    }
+
+    .cloud-content {
+        padding: 40px 20px 20px;
+    }
+
+    .cloud-content h3 {
+        font-size: 1.1rem;
+    }
+
+    .modal-content {
+        width: 95%;
+        padding: 20px;
+    }
+
+    .answer-card {
+        padding: 20px;
+    }
+
+    .answer-card h3 {
+        font-size: 1.2rem;
+    }
+
+    .person .head {
+        width: 60px;
+        height: 60px;
+    }
+
+    .person .body {
+        width: 80px;
+        height: 100px;
+    }
+
+    .desk {
+        width: 300px;
+    }
+}

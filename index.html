@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpenSesame Product Intern Application - Creative Project</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+    <div class="classroom">
+        <!-- Classroom Background Elements -->
+
+        <!-- Clock on wall -->
+        <div class="clock">
+            <div class="clock-face">
+                <div class="clock-hand hour"></div>
+                <div class="clock-hand minute"></div>
+                <div class="clock-center"></div>
+            </div>
+        </div>
+
+        <!-- Whiteboard -->
+        <div class="whiteboard">
+            <div class="board-text">OpenSesame<br><span class="subtitle">Unlocking Learning Potential</span></div>
+        </div>
+
+        <!-- Classroom Floor -->
+        <div class="floor"></div>
+
+        <!-- Desk -->
+        <div class="desk"></div>
+
+        <!-- Person sitting in classroom - 3D Version -->
+        <div class="person-3d-container">
+            <img src="thinkingComputerMan.png" class="thinking-person-image" alt="Thinking person">
+            <canvas id="studentCanvas"></canvas>
+        </div>
+
+        <!-- Three Thought Bubbles with Physics -->
+        <div class="thought-bubbles-wrapper">
+            <!-- Connection bubbles from head to cloud 1 (left) -->
+            <div class="connector-bubble c1-1"></div>
+            <div class="connector-bubble c1-2"></div>
+            <div class="connector-bubble c1-3"></div>
+
+            <!-- Connection bubbles from head to cloud 2 (middle) -->
+            <div class="connector-bubble c2-1"></div>
+            <div class="connector-bubble c2-2"></div>
+            <div class="connector-bubble c2-3"></div>
+
+            <!-- Connection bubbles from head to cloud 3 (right) -->
+            <div class="connector-bubble c3-1"></div>
+            <div class="connector-bubble c3-2"></div>
+            <div class="connector-bubble c3-3"></div>
+
+            <!-- Three.js 3D Cloud Containers -->
+            <div class="cloud-container cloud-1" data-question="1">
+                <canvas id="cloudCanvas1" style="width: 450px; height: 280px; background: transparent !important;"></canvas>
+                <div class="cloud-content">
+                    <div class="bubble-number">1</div>
+                    <h3>Career Journey</h3>
+                    <p>Click to explore!</p>
+                </div>
+            </div>
+
+            <div class="cloud-container cloud-2" data-question="2">
+                <canvas id="cloudCanvas2" style="width: 450px; height: 280px; background: transparent !important;"></canvas>
+                <div class="cloud-content">
+                    <div class="bubble-number">2</div>
+                    <h3>Skills & Strengths</h3>
+                    <p>Click to explore!</p>
+                </div>
+            </div>
+
+            <div class="cloud-container cloud-3" data-question="3">
+                <canvas id="cloudCanvas3" style="width: 450px; height: 280px; background: transparent !important;"></canvas>
+                <div class="cloud-content">
+                    <div class="bubble-number">3</div>
+                    <h3>AI & Future</h3>
+                    <p>Click to explore!</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Expanded Content Modal -->
+        <div class="modal" id="modal">
+            <div class="modal-content">
+                <span class="close-btn" id="closeBtn">&times;</span>
+
+                <div class="answers-container">
+                    <div class="answer-card" data-question="1">
+                        <div class="question-number">Question 1</div>
+                        <h3>How do you see OpenSesame fitting into your career journey or long-term goals?</h3>
+                        <div class="answer">
+                            <p>OpenSesame fits perfectly at the intersection of where I'm coming from and where I want to go. I've spent the past few years building AI-powered products that help people learn and grow, from real-time navigation systems for the visually impaired presented at CVPR 2025 to enterprise tools serving thousands of students daily. What excites me about OpenSesame is the scale of impact. You're not just building one learning tool, you're creating a marketplace that empowers L&D professionals to transform workforce development across 2,000+ companies.</p>
+
+                            <p>Long-term, I want to build products that democratize access to skills and knowledge, especially through AI. OpenSesame's mission to help organizations "build skills and stay compliant" through AI-powered curation, multilingual content creation, and personalized learning paths aligns directly with that vision. This internship would give me hands-on experience understanding how enterprise learning platforms scale, how product decisions impact both administrators and learners, and how to leverage AI to close skill gaps. All of this is critical to my goal of becoming a product leader in edtech or AI-driven platforms.</p>
+                        </div>
+                    </div>
+
+                    <div class="answer-card" data-question="2">
+                        <div class="question-number">Question 2</div>
+                        <h3>What strengths, skills, or perspectives will you bring to OpenSesame to make an impact and contribute to our mission?</h3>
+                        <div class="answer">
+                            <p>I bring three things that directly support OpenSesame's collaborative, growth-minded, and care-driven culture:</p>
+
+                            <p><strong>Product thinking grounded in real user empathy.</strong> At Plant Culture Systems, I led an AI image analysis feature by working closely with master gardeners and customers in Agile sprints, improving engagement by 50%. At UC Merced, I empathized with stakeholders to build DineBoard, now serving 2,500 students daily with 80% productivity gains for staff. I don't just build features. I listen first, understand pain points, and design solutions that actually move the needle for users.</p>
+
+                            <p><strong>Strategic use of AI tools to solve real problems.</strong> I've co-authored research that outperformed GPT-4o by 44% through fine-tuning and prompt engineering, won hackathons by leveraging AI APIs (PoseVision, Credit Compass), and used tools like Perplexity to maintain a 3.8 GPA while balancing internships and leadership roles. I understand how to apply AI practically, not just theoretically, which is crucial as OpenSesame integrates AI-powered skill gap analysis and personalized learning paths.</p>
+
+                            <p><strong>Community building and stakeholder communication.</strong> As a Perplexity Campus Ambassador, I've presented to 300+ students, tailoring messaging to different audiences to drive adoption. As a HackMerced organizer and Theta Tau recruitment chair (70% chapter growth), I know how to rally people around a shared mission. OpenSesame values collaboration and championing L&D professionals. I've already been doing that work on campus, and I'm ready to scale it to help your customers succeed.</p>
+                        </div>
+                    </div>
+
+                    <div class="answer-card" data-question="3">
+                        <div class="question-number">Question 3</div>
+                        <h3>What excites you most about working with AI, and how do you think it can shape the future of learning and work?</h3>
+                        <div class="answer">
+                            <p>What excites me most about AI is its potential to make learning truly personalized and accessible at scale. Right now, most learning experiences are one-size-fits-all, but AI can change that by understanding individual skill gaps, career goals, and learning styles to create tailored pathways. OpenSesame is already doing this with AI-powered curation and personalized learning paths. That's the future, and it's happening now.</p>
+
+                            <p>I also believe AI can break down barriers like language and accessibility. In my CVPR research, we built a vision-language model to help visually impaired users navigate urban environments in real time. Similarly, OpenSesame's multilingual content creation and 70+ language support show how AI can make learning truly global. That's powerful. Imagine a factory worker in Brazil, a software engineer in India, and a manager in the U.S. all accessing high-quality, role-specific training in their native language, curated by AI that understands their unique needs.</p>
+
+                            <p>But here's what really matters: AI should augment human expertise, not replace it. OpenSesame gets this. Your team of learning advisors and curation experts work alongside AI to ensure training aligns with business goals and learner needs. That human-centered approach, combined with AI's ability to process data and spot patterns at scale, is how we'll unlock potential and drive professional growth globally. I want to be part of building that future, where technology doesn't just deliver content but actually accelerates time-to-skill and makes every learner more productive, engaged, and empowered.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="footer-note">
+                    <p>Thank you for considering my application! I'm excited about the opportunity to contribute to OpenSesame's mission of unlocking learning potential through AI-powered innovation. 🚀</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Signature -->
+        <div class="signature">
+            <a href="https://www.roshansanjeev.dev/" target="_blank" rel="noopener noreferrer" title="Visit Roshan's Portfolio">
+                <img src="RSanjeev.jpg" alt="RS" class="signature-img">
+            </a>
+            <div class="signature-text">Made by Roshan Sanjeev<br><span class="signature-subtext">Click above for personal website</span></div>
+        </div>
+    </div>
+
+    <script src="student3d.js"></script>
+    <script src="clouds3d.js"></script>
+</body>
+</html>
